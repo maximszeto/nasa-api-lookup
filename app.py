@@ -1,4 +1,5 @@
 from flask import Flask, render_template
+import api_fetcher
 
 app = Flask(__name__)
 
