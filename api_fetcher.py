@@ -7,7 +7,7 @@ response = requests.get(nasa_apod_URL).json()
 
 currentAPODDate = response[0]["date"]
 currentAPODTitle = response[0]["title"]
-currentAPODimage = response[0]["url"]
+currentAPODimage = response[0]["hdurl"]
 
 print(response[0]["date"])
 
