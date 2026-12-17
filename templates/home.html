@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <title>Nasa API Lookup</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
 </head>
 <body>
 
-    <h1>hello</h1>
-
+    <h1>APOD - Astronomy Picture Of The Day</h1>
+    <img src="{{ apodImage }}" alt="The current astronomy picture of the day">
+    <p>{{ apodDate }}: {{ apodTitle }}</p>
 </body>
 </html>
