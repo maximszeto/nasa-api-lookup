@@ -3,9 +3,14 @@ import requests
 
 nasa_apod_URL = "https://science.nasa.gov/wp-json/wp/v2/apod-basic"
 
-response = requests.get(nasa_apod_URL)
+response = requests.get(nasa_apod_URL).json()
 
-print(response.status_code)
+currentAPODDate = response[0]["date"]
+currentAPODTitle = response[0]["title"]
+currentAPODimage = response[0]["url"]
+
+print(response[0]["date"])
+
 
 
 
