@@ -20,7 +20,7 @@ def home():
 
 @app.route("/favorites", methods=["GET", "POST"])
 def favorites():
-    data = database.read("data.json")
+    data = database.read()
     if data == []:
         return render_template("favorites.html")
     else: 
