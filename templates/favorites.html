@@ -9,5 +9,24 @@
         <a href="/">Home</a>
         <a href="/favorites">Favorites</a>
         <h1>Favorite NASA APOD's</h1>
+
+        {% if not data %}
+
+        <p>You have not favorited anything yet. Go back to home to start favoriting!</p>
+
+        {% else %}
+
+            {% for entry in data %}
+            
+            <img src="{{ entry.image }}" alt="The current astronomy picture of the day">
+            <p>{{ entry.date }}: {{entry.title}}</p>
+
+            <form method="post" action="/favorites">
+                <button type="submit" name="delete-entry" value="{{ entry.id }}">Delete Entry</button>
+            </form>
+            
+            {% endfor %}
+
+        {% endif %}
     </body>
 </html>
