@@ -26,7 +26,7 @@ def favorites():
     if data == []:
         return render_template("favorites.html")
     else: 
-        pass
+        return render_template("favorites.html", data=data)
 
     return render_template("favorites.html")
 if __name__ == "__main__":
