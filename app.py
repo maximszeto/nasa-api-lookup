@@ -13,6 +13,8 @@ def home():
     title = api_fetcher.currentAPODTitle
     date = api_fetcher.currentAPODDate
 
+    listOfAPODs = database.read()
+
     if request.method == "POST" and request.form.get("favorites-button") == "favorites":
         listOfAPODs.append({"date": date, "title": title, "image": image })
         database.write(listOfAPODs)
