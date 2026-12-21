@@ -13,10 +13,10 @@ def read():
         with open(file_path, "r") as file:
             return json.load(file) 
             
-    except FileNotFoundError:
+    except FileNotFoundError and json.decoder.JSONDecodeError:
         return []
         pass
 
 def write(data):
     with open(file_path, "w") as file:
-        json.dump(data, file)
+        json.dump(data, file, indent=4)
