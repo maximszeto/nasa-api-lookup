@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 import api_fetcher
+import json
 from data import database
 
 app = Flask(__name__)
@@ -25,7 +26,7 @@ def home():
 def favorites():
     data = database.read()
     if request.method == "POST" and request.form.get("delete-entry") is not None: 
-        id_to_delete = int(request.form.get("delete-entry"))
+        id_to_delete = str(request.form.get("delete-entry"))
         #data = [entry for entry in data if entry.get("id") != id_delete]
         new_data = []
         for entry in data:
@@ -42,6 +43,31 @@ def favorites():
         return render_template("favorites.html", data=data)
 
     return render_template("favorites.html")
+
+
+@app.route("/search", methods=["GET", "POST"])
+def search():
+
+    data = database.read()
+    
+    if request.method == "POST" and request.form.get("search-box") is not None:
+        entry = request.form.get("search-box")
+        print(entry)
+        search_result = api_fetcher.searchApod(entry)
+        
+        items = search_result["collection"]["items"]
+
+        return render_template("search.html", data=items)
+
+
+    if request.method == "POST" and request.form.get("add") is not None:
+        data.append({"id":request.form.get("add"), "date": request.form.get("date"), "title": request.form.get("title"), "image": request.form.get("image")})
+
+        database.write(data)
+
+
+    return render_template("search.html") 
+
 
 if __name__ == "__main__":
     app.run(debug=True)
