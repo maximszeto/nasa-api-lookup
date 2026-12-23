@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <meta charset="UTF-8">
+        <title>Search APOD's</title>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+
+    </head>
+    <body>
+
+        <a href="/">Home</a>
+        <a href="/favorites">Favorites</a>
+        <a href="/search">Search</a>
+        <h1>Search APOD Database</h1>
+
+        <form method="post" action="/search">
+            <label>
+                What would you like to search up in the NASA APOD Database?
+                <input type="text" name="search-box"/>
+            </label>
+            <button type="submit" name="search-box" value="search">Search</button>
+        </form>
+        <p></p>
+        
+        {% for item in data %}
+
+            {% if item.links %}
+
+            <form method="post" action="/search">
+                <img src="{{ item.links.0.href }}" alt="The current astronomy picture of the day">
+            </form>
+
+            <form method="post" action="/search">
+                <p>{{ item.data.0.date_created }}</p>
+            </form>
+
+            <form method="post" action="/search">
+                <p>{{ item.data.0.title}}</p>
+            </form>
+
+            <form method="post" action="/search">
+                <button type="submit" name="add" value="{{ item.data.0.nasa_id }}">Add to Favorites?</button>
+                <input type="hidden" name="image" value="{{ item.links.0.href }}">
+                <input type="hidden" name="date" value="{{ item.data.0.date_created }}">
+                <input type="hidden" name="title" value="{{ item.data.0.title }}">
+                
+            </form>
+            <p></p>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+    </body>
+</html>
