@@ -8,7 +8,13 @@ response = requests.get(nasa_apod_URL).json()
 currentAPODDate = response[0]["date"]
 currentAPODTitle = response[0]["title"]
 currentAPODimage = response[0]["hdurl"]
-currentAPODid = response[0]["post_id"]
+currentAPODid = str(response[0]["post_id"])
+
+def searchApod(term):
+    search_request = "https://images-api.nasa.gov/search?q=" 
+    search_request += term 
+    search_response = requests.get(search_request).json()
+    return search_response 
 
 print(currentAPODDate + "\n" + currentAPODimage + "\n" + currentAPODTitle)
 
